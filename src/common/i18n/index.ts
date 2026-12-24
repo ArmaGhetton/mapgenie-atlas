@@ -32,8 +32,8 @@ const en = {
   "maps.mapsCount": "Maps: {count}",
   "maps.add": "+ Add current map",
   "maps.empty": "No maps yet. Open a map and press Add current map.",
-  "maps.delete": "Remove",
   "maps.open": "Open",
+  "maps.remove": "Delete",
   "maps.other": "Other",
   "tabs.page": "Page",
   "tabs.profiles": "Profiles",
@@ -218,6 +218,9 @@ const en = {
   "settings.hideFoundLocations": "Hide found locations",
   "settings.hideFoundLocationsNote":
     "Remembered after reloading the map — unlike the site's own Hide found switch.",
+  "settings.hidePanelsOnLoad": "Hide side panels on load",
+  "settings.hidePanelsOnLoadNote":
+    "Both sidebars start collapsed on a map — the edge arrows reopen them.",
   "settings.groupTitle": "Free Map Genie Cloud",
   "status.title": "Status and diagnostics",
   "status.subtitle":
@@ -366,8 +369,8 @@ const ru: Record<MessageKey, string> = {
   "maps.mapsCount": "Карт: {count}",
   "maps.add": "+ Добавить текущую карту",
   "maps.empty": "Карт пока нет. Откройте карту и нажмите «Добавить текущую карту».",
-  "maps.delete": "Убрать",
   "maps.open": "Открыть",
+  "maps.remove": "Удалить",
   "maps.other": "Другое",
   "tabs.page": "Страница",
   "tabs.profiles": "Профили",
@@ -552,6 +555,9 @@ const ru: Record<MessageKey, string> = {
   "settings.hideFoundLocations": "Скрыть найденные места",
   "settings.hideFoundLocationsNote":
     "Запоминается после перезагрузки карты — в отличие от Hide found сайта.",
+  "settings.hidePanelsOnLoad": "Скрывать панели при загрузке",
+  "settings.hidePanelsOnLoadNote":
+    "Левая и правая панели сразу свёрнуты на карте — открыть их можно стрелками у краёв.",
   "settings.groupTitle": "Free Map Genie Cloud",
   "status.title": "Статус и диагностика",
   "status.subtitle":

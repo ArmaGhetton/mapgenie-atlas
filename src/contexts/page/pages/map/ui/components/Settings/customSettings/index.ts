@@ -1,4 +1,5 @@
 import { HideFoundLocationsSetting } from "./settings/hideFoundLocations";
+import { HidePanelsOnLoadSetting } from "./settings/hidePanelsOnLoad";
 import { MassMarkSetting } from "./settings/massMarkEnabled";
 import { RememberToggleInteriorsOverlaySetting } from "./settings/rememberToggleInteriorsOverlay";
 import { RememberTagFiltersSetting } from "./settings/rememberTagFilters";
@@ -11,6 +12,7 @@ export * from "./customSetting";
 
 export class CustomSettings {
   public readonly hideFoundLocations = new HideFoundLocationsSetting();
+  public readonly hidePanelsOnLoad = new HidePanelsOnLoadSetting();
   public readonly massMark = new MassMarkSetting();
   public readonly showNotesOnLoad = new ShowNotesOnLoadSetting();
   public readonly rememberToggleInteriorsOverlay =

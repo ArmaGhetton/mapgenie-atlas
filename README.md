@@ -98,6 +98,9 @@ Cloud** heading that separates them from the site's settings:
 - **Show notes on load** — opens the notes layer automatically after the map
   loads.
 
+- **Hide side panels on load** — collapses the left and right sidebars as soon as
+  a map opens, leaving a clean map; the edge arrows reopen them.
+
 ### History
 
 The **History** tab keeps a compact log of what changed: marks, notes and

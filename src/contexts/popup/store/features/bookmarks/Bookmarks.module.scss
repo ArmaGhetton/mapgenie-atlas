@@ -114,30 +114,46 @@
       text-overflow: ellipsis;
       white-space: nowrap;
       color: var(--color);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
     }
 
-    .docRemove {
+    .docActions {
       flex: 0 0 auto;
-      width: 18px;
-      height: 18px;
-      padding: 0;
-      border: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .docAction {
+      flex: 0 0 auto;
+      width: 66px;
+      box-sizing: border-box;
+      padding: 3px 6px;
+      border: 1px solid var(--border);
       background: transparent;
-      color: var(--color-light);
+      color: var(--active);
       font: inherit;
-      font-size: 0.62rem;
+      font-size: 0.6rem;
+      line-height: 1.3;
+      text-align: center;
+      white-space: nowrap;
       cursor: pointer;
-      opacity: 0.6;
 
       &:hover {
-        color: var(--red);
-        opacity: 1;
+        border-color: var(--active);
+        background: rgba(255, 176, 0, 0.1);
       }
     }
 
-    .docGo {
-      flex: 0 0 auto;
-      color: var(--active);
+    .docClose {
+      color: var(--color-light);
+
+      &:hover {
+        color: var(--red);
+        border-color: var(--red);
+        background: transparent;
+      }
     }
   }
 

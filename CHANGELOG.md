@@ -12,6 +12,17 @@ history stays readable here; the authoritative notes for those releases live in
 
 ## [Unreleased]
 
+## [4.6.0] - 2026-12-25
+
+### Added
+
+- **Hide side panels on load**: a new switch collapses the site's left and
+  right sidebars as soon as a map opens, leaving a clean map. The edge arrows
+  reopen the panels at any time. The preference is shared across games.
+- **Maps tab**: each saved map now has a **Delete** button instead of the
+  cross and arrow (clicking the row opens the map, as before); map names are
+  always shown in capitals.
+
 ## [4.5.1] - 2026-12-17
 
 ### Changed
@@ -405,7 +416,8 @@ history stays readable here; the authoritative notes for those releases live in
 - The popup recognises the signed-in account instead of showing
   "User not logged in."
 
-[Unreleased]: https://github.com/ArmaGhetton/mapgenie-atlas/compare/v4.5.1...HEAD
+[Unreleased]: https://github.com/ArmaGhetton/mapgenie-atlas/compare/v4.6.0...HEAD
+[4.6.0]: https://github.com/ArmaGhetton/mapgenie-atlas/compare/v4.5.1...v4.6.0
 [4.5.1]: https://github.com/ArmaGhetton/mapgenie-atlas/compare/v4.5.0...v4.5.1
 [4.5.0]: https://github.com/ArmaGhetton/mapgenie-atlas/compare/v4.4.0...v4.5.0
 [4.4.0]: https://github.com/ArmaGhetton/mapgenie-atlas/compare/v4.3.0...v4.4.0

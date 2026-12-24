@@ -12,6 +12,17 @@
 
 ## [Не выпущено]
 
+## [4.6.0] — 2026-12-25
+
+### Добавлено
+
+- **Скрывать панели при загрузке**: новый переключатель сворачивает левую и
+  правую панели сайта сразу при открытии карты — остаётся чистая карта.
+  Открыть панели можно стрелками у краёв. Настройка общая для всех игр.
+- **Вкладка «Карты»**: у сохранённой карты вместо крестика и стрелки — кнопка
+  **«Удалить»** (клик по строке открывает карту, как и раньше); название карты
+  всегда заглавными буквами.
+
 ## [4.5.1] — 2026-12-17
 
 ### Изменено
@@ -413,7 +424,8 @@
 - Попап распознаёт аккаунт, под которым вы вошли, вместо надписи
   «User not logged in».
 
-[Не выпущено]: https://github.com/ArmaGhetton/mapgenie-atlas/compare/v4.5.1...HEAD
+[Не выпущено]: https://github.com/ArmaGhetton/mapgenie-atlas/compare/v4.6.0...HEAD
+[4.6.0]: https://github.com/ArmaGhetton/mapgenie-atlas/compare/v4.5.1...v4.6.0
 [4.5.1]: https://github.com/ArmaGhetton/mapgenie-atlas/compare/v4.5.0...v4.5.1
 [4.5.0]: https://github.com/ArmaGhetton/mapgenie-atlas/compare/v4.4.0...v4.5.0
 [4.4.0]: https://github.com/ArmaGhetton/mapgenie-atlas/compare/v4.3.0...v4.4.0

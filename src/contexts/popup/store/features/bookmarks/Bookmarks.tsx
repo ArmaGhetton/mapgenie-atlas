@@ -116,20 +116,19 @@ const DocRow = ({
 
       <span className={style.docName}>{map}</span>
 
-      <button
-        type="button"
-        className={style.docRemove}
-        title={t("maps.delete")}
-        onPointerDown={(event) => event.stopPropagation()}
-        onClick={(event) => {
-          event.stopPropagation();
-          onRemove();
-        }}
-      >
-        ✕
-      </button>
-
-      <span className={style.docGo}>→</span>
+      <span className={style.docActions}>
+        <button
+          type="button"
+          className={clsx(style.docAction, style.docClose)}
+          onPointerDown={(event) => event.stopPropagation()}
+          onClick={(event) => {
+            event.stopPropagation();
+            onRemove();
+          }}
+        >
+          {t("maps.remove")}
+        </button>
+      </span>
     </div>
   );
 };
