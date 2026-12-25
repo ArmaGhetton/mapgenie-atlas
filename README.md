@@ -77,12 +77,14 @@ Android: [Kiwi Browser](https://kiwibrowser.com) loads the Chrome zip directly.
 ## Language
 
 The interface is available in **English** and **Russian**. Without a choice the
-extension follows your browser language. Switch it any time with the `RU` / `EN`
-button in the popup header; the choice is remembered and also applies to the
-notices shown on map pages. Strings live in `src/common/i18n/index.ts`, and a
-missing or renamed key is a type error.
+extension follows your browser language. Switch it any time in the popup's
+**Settings** tab (`Русский` / `English`); the choice is remembered and also
+applies to the notices shown on map pages. Strings live in
+`src/common/i18n/index.ts`, and a missing or renamed key is a type error.
 
-![Russian popup](docs/screenshots/popup-ru.png)
+| English | Русский |
+|---|---|
+| ![Popup in English](docs/screenshots/popup-en.png) | ![Попап на русском](docs/screenshots/popup-ru.png) |
 
 ### Map settings
 
