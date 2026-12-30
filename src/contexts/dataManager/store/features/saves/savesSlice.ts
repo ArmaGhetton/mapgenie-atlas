@@ -5,7 +5,7 @@ import {
 } from "@/contexts/dataManager/store/typed";
 import { SaveHelper } from "@/common/storage/saves";
 import { SerializedFile } from "@/common/storage/saves/file";
-import { toastr } from "react-redux-toastr";
+import { toastr } from "@/common/notify";
 
 import type { Save } from "@/common/storage/saves";
 import type { UserData } from "@/common/storage";

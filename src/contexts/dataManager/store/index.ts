@@ -2,7 +2,6 @@ import { configureStore } from "@reduxjs/toolkit";
 
 import appReducer from "./features/app/appSlice";
 import savesReducer from "./features/saves/savesSlice";
-import { reducer as toastrReducer } from "react-redux-toastr";
 
 import pageService from "@/services/page.service";
 import backendService from "@/services/backend.service";
@@ -13,7 +12,6 @@ export const store = configureStore({
   reducer: {
     app: appReducer,
     saves: savesReducer,
-    toastr: toastrReducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({

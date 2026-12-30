@@ -1,6 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { createAppAsyncThunk } from "../../typed";
-import { toastr } from "react-redux-toastr";
+import { toastr } from "@/common/notify";
 
 import type { Bookmark as BookmarkInfo } from "@/common/bookmark";
 import { t } from "@/common/i18n";

@@ -1,5 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { toastr } from "react-redux-toastr";
+import { toastr } from "@/common/notify";
 
 import { createAppAsyncThunk } from "@/contexts/popup/store/typed";
 import { t } from "@/common/i18n";

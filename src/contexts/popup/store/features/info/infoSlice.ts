@@ -1,6 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { createAppAsyncThunk } from "../../typed";
-import { toastr } from "react-redux-toastr";
+import { toastr } from "@/common/notify";
 import { t } from "@/common/i18n";
 
 export interface InfoState {

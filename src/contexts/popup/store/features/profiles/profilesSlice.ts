@@ -1,6 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { createAppAsyncThunk } from "../../typed";
-import { toastr } from "react-redux-toastr";
+import { toastr } from "@/common/notify";
 
 import type { Profile as ProfileInfo } from "@/common/profile";
 import { t } from "@/common/i18n";

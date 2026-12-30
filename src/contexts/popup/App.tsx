@@ -12,6 +12,7 @@ import style from "./App.module.scss";
 
 import { TabsContainer, TabView } from "@/components/Tabs";
 import { Loading } from "@/components/Loading";
+import { NoticeBar } from "@/components/NoticeBar/NoticeBar";
 import { ThemeProvider } from "@/components/ThemeProvider";
 
 import { Header } from "./store/features/app/Header";
@@ -79,6 +80,7 @@ function App() {
               <Settings />
             </TabView>
           </TabsContainer>
+          <NoticeBar />
           <Footer />
         </div>
       </Loading>

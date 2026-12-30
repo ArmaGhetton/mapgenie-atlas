@@ -13,6 +13,7 @@ import {
 } from "./store/features/saves/savesSlice";
 import { SidePanel } from "./store/features/saves/sidepanel/SidePanel";
 import { SaveView } from "./store/features/saves/view/SaveView";
+import { NoticeBar } from "@/components/NoticeBar/NoticeBar";
 
 import style from "./App.module.scss";
 
@@ -79,6 +80,7 @@ function App() {
               <div className={style.view}>
                 <SaveView />
               </div>
+              <NoticeBar />
               <div className={style.bottomBar}>
                 <Button
                   className={style.iconBtn}

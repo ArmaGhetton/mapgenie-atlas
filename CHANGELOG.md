@@ -12,6 +12,25 @@ history stays readable here; the authoritative notes for those releases live in
 
 ## [Unreleased]
 
+## [4.7.0] - 2026-12-30
+
+### Changed
+
+- **Notifications are a bottom line now**, not floating pop-ups: a permanent
+  line at the bottom of the popup (above the profile/version footer) and of the
+  data manager (above its action bar). The latest notice is centred (up to two
+  lines, white text on a background coloured by kind) and hides itself after
+  6 seconds; a newer notice replaces it. The footer separator now spans the
+  full width.
+
+### Fixed
+
+- No more vertical scrollbar on short tabs (for example Maps with one saved
+  map): hidden tabs no longer size the shared row, so a tab scrolls only when
+  its own content is taller than the window.
+- The "Failed to fetch latest version" error is gone: the GitHub update check
+  is cached for 6 hours and a failed check is silent (it retries later).
+
 ## [4.6.0] - 2026-12-25
 
 ### Added
@@ -416,7 +435,8 @@ history stays readable here; the authoritative notes for those releases live in
 - The popup recognises the signed-in account instead of showing
   "User not logged in."
 
-[Unreleased]: https://github.com/ArmaGhetton/mapgenie-atlas/compare/v4.6.0...HEAD
+[Unreleased]: https://github.com/ArmaGhetton/mapgenie-atlas/compare/v4.7.0...HEAD
+[4.7.0]: https://github.com/ArmaGhetton/mapgenie-atlas/compare/v4.6.0...v4.7.0
 [4.6.0]: https://github.com/ArmaGhetton/mapgenie-atlas/compare/v4.5.1...v4.6.0
 [4.5.1]: https://github.com/ArmaGhetton/mapgenie-atlas/compare/v4.5.0...v4.5.1
 [4.5.0]: https://github.com/ArmaGhetton/mapgenie-atlas/compare/v4.4.0...v4.5.0

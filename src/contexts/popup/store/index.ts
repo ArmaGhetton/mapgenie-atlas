@@ -14,7 +14,6 @@ import dataReducer from "./features/data/dataSlice";
 import cloudReducer from "./features/cloud/cloudSlice";
 import historyReducer from "./features/history/historySlice";
 
-import { reducer as toastrReducer } from "react-redux-toastr";
 
 export const store = configureStore({
   reducer: {
@@ -25,7 +24,6 @@ export const store = configureStore({
     data: dataReducer,
     cloud: cloudReducer,
     history: historyReducer,
-    toastr: toastrReducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({

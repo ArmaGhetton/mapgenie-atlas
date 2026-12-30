@@ -3,7 +3,7 @@ import {
   createAppAsyncThunk,
   createAppSelector,
 } from "@/contexts/dataManager/store/typed";
-import { toastr } from "react-redux-toastr";
+import { toastr } from "@/common/notify";
 import { t } from "@/common/i18n";
 
 export interface AppState {

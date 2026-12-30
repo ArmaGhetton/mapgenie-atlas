@@ -1,7 +1,7 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { compareVersions, displayVersion } from "@/common/version";
 import { createAppAsyncThunk } from "../../typed";
-import { toastr } from "react-redux-toastr";
+import { toastr } from "@/common/notify";
 import { t } from "@/common/i18n";
 
 export interface AppState {
@@ -58,9 +58,50 @@ export const setIsAppEnabledAsync = createAppAsyncThunk<void, boolean>(
   }
 );
 
+const LATEST_VERSION_CACHE_KEY = "fmg:latest-version";
+const LATEST_VERSION_TTL_MS = 6 * 60 * 60 * 1000;
+
+interface LatestVersionCache {
+  at: number;
+  version?: string;
+  failed?: boolean;
+}
+
+const readLatestVersionCache = (): LatestVersionCache | null => {
+  try {
+    const raw = localStorage.getItem(LATEST_VERSION_CACHE_KEY);
+    if (!raw) return null;
+
+    const parsed = JSON.parse(raw) as LatestVersionCache;
+    if (!parsed || typeof parsed.at !== "number") return null;
+    if (Date.now() - parsed.at > LATEST_VERSION_TTL_MS) return null;
+
+    return parsed;
+  } catch {
+    return null;
+  }
+};
+
+const writeLatestVersionCache = (cache: LatestVersionCache) => {
+  try {
+    localStorage.setItem(LATEST_VERSION_CACHE_KEY, JSON.stringify(cache));
+  } catch {
+    // Storage may be unavailable; the check simply runs again next time.
+  }
+};
+
 export const fetchLatestVersionAsync = createAppAsyncThunk<string>(
   "app/fetchLatestVersion",
   async (_, { getState }) => {
+    const cached = readLatestVersionCache();
+    if (cached) {
+      // A cached success gives the latest known tag; a cached failure just
+      // falls back to the installed version until the TTL expires.
+      return cached.failed
+        ? selectAppVersion(getState())
+        : cached.version ?? selectAppVersion(getState());
+    }
+
     try {
       const homepage = selectAppHomepage(getState());
       const { pathname } = new URL(homepage);
@@ -69,18 +110,29 @@ export const fetchLatestVersionAsync = createAppAsyncThunk<string>(
       url.pathname = "/repos" + pathname + "/releases/latest";
 
       const res = await fetch(url.toString());
-      const json: {
-        tag_name: string;
-      } = await res.json();
+      if (!res.ok) {
+        // The anonymous GitHub API allows 60 requests per hour per IP.
+        throw new Error(`GitHub API responded with ${res.status}`);
+      }
 
-      logger.debug(
-        json.tag_name.replace(/^v/, "").replace(/-[\w]+(\.\d+)?$/, "")
-      );
+      const json: { tag_name?: unknown } = await res.json();
+      if (typeof json.tag_name !== "string") {
+        throw new Error("GitHub API did not return a release tag");
+      }
 
-      return json.tag_name.replace(/^v/, "").replace(/-[\w]+(\.\d+)?$/, "");
+      logger.debug(json.tag_name);
+
+      const version = json.tag_name
+        .replace(/^v/, "")
+        .replace(/-[\w]+(\.\d+)?$/, "");
+
+      writeLatestVersionCache({ at: Date.now(), version });
+      return version;
     } catch (e) {
-      toastr.error(t("toast.error"), t("toast.versionFetch"));
-      logger.error("Failed to fetch latest version", e);
+      // An update check is a nice-to-have: never show an error notice for it
+      // and do not retry on every popup open — wait for the cache TTL.
+      logger.warn("Could not check the latest version; will retry later.", e);
+      writeLatestVersionCache({ at: Date.now(), failed: true });
       return selectAppVersion(getState());
     }
   }

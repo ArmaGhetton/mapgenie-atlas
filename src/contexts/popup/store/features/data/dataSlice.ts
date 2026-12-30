@@ -2,7 +2,7 @@ import { createSlice } from "@reduxjs/toolkit";
 import { SaveHelper } from "@/common/storage/saves";
 import { SerializedFile } from "@/common/storage/saves/file";
 import { createAppAsyncThunk } from "../../typed";
-import { toastr } from "react-redux-toastr";
+import { toastr } from "@/common/notify";
 
 import type { PageType } from "@/common/mapgenie";
 import { t } from "@/common/i18n";

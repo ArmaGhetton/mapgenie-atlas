@@ -1,6 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { createAppAsyncThunk } from "../../typed";
-import { toastr } from "react-redux-toastr";
+import { toastr } from "@/common/notify";
 import { t, getLocale } from "@/common/i18n";
 
 import type { DriveStatus } from "@/common/storage/cloud/driveSync";
